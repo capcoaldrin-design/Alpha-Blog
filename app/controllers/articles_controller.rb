@@ -20,6 +20,7 @@ class ArticlesController < ApplicationController
   def create
     # it require the article key and permitting the title and description to be used in creating a new article object.
     @article = Article.new(article_params)
+    @article.user = User.first
     # inspect will show you all of the column fields of article
     # render plain: @article.inspect
     if @article.save
