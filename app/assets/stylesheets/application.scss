@@ -7,4 +7,10 @@
  * depending on specificity.
  *
  * Consider organizing styles into separate files for maintainability.
+ *= require tree .
+ *= require_self
  */
+@import './custom';
+@import "bootstrap";
+
+

@@ -1,4 +1,27 @@
-<h1>Showing article details:</h1>
-<!-- the "=" in the embedded ruby tag - it show the output inside it -->
-<p><strong>Title: </strong><%= @article.title %></p>
-<p><strong>Description: </strong><%= @article.description %></p>
+
+    <h2 class="text-center mt-4"><%= @article.title %></h2>
+
+    <div class="container">
+        <div class="row justify-content-md-center">
+            <div class="col-8 mt-4">
+                <div class="card text-center shadow mb-5 bg-white rounded">
+                    <div class="card-header fst-italic">
+                        By Aldrin Capco
+                    </div>
+                    <div class="card-body">
+                        <!-- simple_format method: it will preserve the format of the characters -->
+                        <div class="card-text text-start"><%= simple_format(@article.description) %></div>
+                        <%= link_to "Edit", edit_article_path(@article), class:"btn btn-outline-info" %>
+                        <%= link_to "Delete", article_path(@article), class:"btn btn-outline-danger", method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+                    </div>
+                    <div class="card-footer text-body-secondary">
+                        <!-- time_ago_in_words method will convert to number of days -->
+                        <small>Created <%= time_ago_in_words(@article.created_at) %> Ago,
+                            edited <%= time_ago_in_words(@article.updated_at) %> Ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
