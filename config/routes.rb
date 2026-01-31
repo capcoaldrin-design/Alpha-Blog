@@ -7,6 +7,14 @@ Rails.application.routes.draw do
   get "about", to: "pages#about"
   resources :articles
   get "up" => "rails/health#show", as: :rails_health_check
+  # it will redirect to users controller > new method
+  # "signup" is the name in the browser like localhost:3000/signup
+  get "signup", to: "users#new"
+  # users_path defined to submit a post request, once the form is complete and submitted.
+  # post "users", to: "users#create" alternatively,
+  # it will get all of the users route (update, delete, show, etc.) then it will exclude the new route
+  # since we change the browsing name to "signup" (default name will be "new")
+  resources :users, except: [ :new ]
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
