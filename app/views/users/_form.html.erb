@@ -26,7 +26,8 @@
                 </div>
                 <br>
                 <div class="form-group row justify-content-center">
-                    <%= f.submit "Sign Up", class:"btn btn-outline-light btn-lg w-auto" %>
+                    <!-- new_record? method will test if the user already exist -->
+                    <%= f.submit(@user.new_record? ? "Sign Up" : "Update Account", class:"btn btn-outline-light btn-lg w-auto") %>
                 </div>            
             <% end %>
         </div>
