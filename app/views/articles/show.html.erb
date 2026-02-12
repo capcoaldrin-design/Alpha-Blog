@@ -7,12 +7,15 @@
                 <div class="card text-center shadow mb-5 bg-white rounded">
                     <div class="card-header fst-italic">
                         By <%= @article.user.username %>
+                        <%= link_to gravatar_for(@article.user), user_path(@article.user) %>
                     </div>
                     <div class="card-body">
                         <!-- simple_format method: it will preserve the format of the characters -->
                         <div class="card-text text-start"><%= simple_format(@article.description) %></div>
-                        <%= link_to "Edit", edit_article_path(@article), class:"btn btn-outline-info" %>
-                        <%= link_to "Delete", article_path(@article), class:"btn btn-outline-danger", method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+                        <% if logged_in? && ( @article.user == current_user || current_user.admin? )%>
+                            <%= link_to "Edit", edit_article_path(@article), class:"btn btn-outline-info" %>
+                            <%= link_to "Delete", article_path(@article), class:"btn btn-outline-danger", method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+                        <% end %>
                     </div>
                     <div class="card-footer text-body-secondary">
                         <!-- time_ago_in_words method will convert to number of days -->

@@ -15,6 +15,12 @@ Rails.application.routes.draw do
   # it will get all of the users route (update, delete, show, etc.) then it will exclude the new route
   # since we change the browsing name to "signup" (default name will be "new")
   resources :users, except: [ :new ]
+  # it will handle the login view
+  get "login", to: "sessions#new"
+  # it will handle the form submission of login
+  post "login", to: "sessions#create"
+  # it will handle the form submission of logout of users
+  delete "logout", to: "sessions#destroy"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

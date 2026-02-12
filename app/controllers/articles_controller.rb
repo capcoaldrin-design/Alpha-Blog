@@ -2,12 +2,19 @@ class ArticlesController < ApplicationController
   # it will get the set_article method below and it will put the method in the show, edit,
   # update, and destroy method
   before_action :set_article, only: [ :show, :edit, :update, :destroy ]
+  # it will use the require_user method at the application controller for all of the methods
+  # inside the ArticlesController except for show and index method.
+  before_action :require_user, except: [ :show, :index ]
+  # the require_same_user method should be put before require_user method for it to be work.
+  # since the ruby execute the code from top to bottom
+  # this method should check if the user and article's owner is the same.
+  before_action :require_same_user, only: [ :edit, :update, :destroy ]
   def show
     # params[:id] - it gets the id number in the web address
   end
 
   def index
-    @articles = Article.all
+    @articles = Article.paginate(page: params[:page], per_page: 5)
   end
 
   def new
@@ -20,7 +27,7 @@ class ArticlesController < ApplicationController
   def create
     # it require the article key and permitting the title and description to be used in creating a new article object.
     @article = Article.new(article_params)
-    @article.user = User.first
+    @article.user = current_user
     # inspect will show you all of the column fields of article
     # render plain: @article.inspect
     if @article.save
@@ -55,5 +62,12 @@ class ArticlesController < ApplicationController
 
   def article_params
     params.require(:article).permit(:title, :description)
+  end
+
+  def require_same_user
+        if current_user != @article.user && !current_user.admin?
+          flash[:alert] = "You can only delete or edit your own article!!"
+          redirect_to @article
+        end
   end
 end

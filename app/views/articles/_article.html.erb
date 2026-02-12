@@ -4,7 +4,9 @@
             <div class="col-8 mt-4">
                 <div class="card text-center shadow mb-5 bg-white rounded">
                     <div class="card-header fst-italic">
-                        By <%= article.user.username %>
+                        <% if article.user %>
+                        By <%= link_to article.user.username, user_path(article.user) %>
+                        <% end %>
                     </div>
                     <div class="card-body">
                         <!-- text-success: it will turn the link to green color -->
@@ -12,8 +14,10 @@
                         <!-- truncate method: it will specify how many characters you want to show to the website. Ex: 100 characters -->
                         <p class="card-text"><%= truncate(article.description, length: 100) %></p>
                         <%= link_to "View", article_path(article), class:"btn btn-outline-success" %>
-                        <%= link_to "Edit", edit_article_path(article), class:"btn btn-outline-info" %>
-                        <%= link_to "Delete", article_path(article), class:"btn btn-outline-danger", method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+                        <% if logged_in? && (article.user == current_user || current_user.admin?) %>
+                            <%= link_to "Edit", edit_article_path(article), class:"btn btn-outline-info" %>
+                            <%= link_to "Delete", article_path(article), class:"btn btn-outline-danger", method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+                        <% end %>
                     </div>
                     <div class="card-footer text-body-secondary">
                         <!-- time_ago_in_words method will convert to number of days -->
