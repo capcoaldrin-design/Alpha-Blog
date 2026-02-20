@@ -22,6 +22,8 @@ Rails.application.routes.draw do
   # it will handle the form submission of logout of users
   delete "logout", to: "sessions#destroy"
 
+  resources :categories, except: [ :destroy ]
+
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

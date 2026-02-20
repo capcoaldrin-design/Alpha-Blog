@@ -18,6 +18,13 @@
                     </div>
                 </div>
                 <br>
+                <div class="form-group row">
+                    <%= f.label :category, class:"col-2 col-form-label text-light" %>
+                    <div class="col-10">
+                        <%= f.collection_select(:category_ids, Category.all, :id, :name, {prompt: "Please select a Category(Can be empty)"}, {multiple: true, size: 3, class:"form-select shadow rounded"}) %>
+                    </div>
+                </div>
+                <br>             
                 <div class="form-group row justify-content-center">
                     <!-- there is no need to put comma between f.submit and the class -->
                     <%= f.submit class:"btn btn-outline-light btn-lg w-auto" %>

@@ -7,6 +7,10 @@
                         <% if article.user %>
                         By <%= link_to article.user.username, user_path(article.user) %>
                         <% end %>
+                        <% if article.categories.any? %>
+                            <!-- it will render the _category.html.erb in categories view folder -->
+                            <div class="mt-2"><%= render article.categories %></div>
+                        <% end %>
                     </div>
                     <div class="card-body">
                         <!-- text-success: it will turn the link to green color -->

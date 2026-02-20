@@ -8,6 +8,10 @@
                     <div class="card-header fst-italic">
                         By <%= @article.user.username %>
                         <%= link_to gravatar_for(@article.user), user_path(@article.user) %>
+                        <% if @article.categories.any? %>
+                            <!-- it will render the _category.html.erb in categories view folder -->
+                            <div class="mt-2"><%= render @article.categories %></div>
+                        <% end %>
                     </div>
                     <div class="card-body">
                         <!-- simple_format method: it will preserve the format of the characters -->
